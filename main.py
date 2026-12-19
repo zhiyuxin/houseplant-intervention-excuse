@@ -16,13 +16,15 @@ EXCUSE = (
 
 
 def main() -> int:
-    assert len(EXCUSE) <= 160, len(EXCUSE)
-    print(EXCUSE)
+    line = " ".join(EXCUSE.split())
+    assert len(line) <= 160, len(line)
+    assert "\n" not in line
+    print(line)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
         os.makedirs(output_dir, exist_ok=True)
         with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as handle:
-            handle.write(EXCUSE + "\n")
+            handle.write(line + "\n")
     except OSError:
         pass
     return 0
